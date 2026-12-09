@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>LCO Pagecraft · 내 PDF 무료 3D 책자 만들기</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700&display=swap" />
-    <script type="module" crossorigin src="./assets/index-BXHgeXcc.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DrjEtvMZ.css">
+    <script type="module" crossorigin src="./assets/index-KpsE0OGl.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CkdCHzaj.css">
   </head>
   <body>
     <!-- 1. 초기 업로드 화면 (먼저 보이는 화면) -->
@@ -94,13 +94,16 @@
         <button class="tool" id="qrBtn" type="button">정식 제작 · QR</button>
       </div>
 
-      <p id="hint">끌어서 3D 책을 돌려 보고, 클릭이나 › 로 한 장씩 넘겨 보세요</p>
+      <p id="hint">끌어서 3D 책을 돌리고, 휠이나 +/− 로 부드럽게 확대해 보세요</p>
 
       <div id="bar" role="toolbar" aria-label="책 조작">
         <button id="tocBtn" type="button" aria-label="목차">☰</button>
         <button id="prev" type="button" aria-label="이전 장">‹</button>
         <span id="lab" aria-live="polite"><b>1</b> / 7</span>
         <button id="next" type="button" aria-label="다음 장">›</button>
+        <button id="zoomOutBtn" type="button" aria-label="축소">−</button>
+        <button id="zoomResetBtn" type="button" class="zoom-pill" aria-label="배율 초기화">100%</button>
+        <button id="zoomInBtn" type="button" aria-label="확대">+</button>
         <button id="bigBtn" type="button" aria-label="크게 보기">⤢</button>
         <button id="snd" type="button" aria-label="효과음" aria-pressed="true">♪</button>
         <button id="again" type="button" hidden>처음으로</button>
