@@ -3,59 +3,111 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>LCO Pagecraft · 내 PDF 무료 3D 책자 체험</title>
+    <title>LCO Pagecraft · 내 PDF 무료 3D 책자 만들기</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700&display=swap" />
-    <script type="module" crossorigin src="./assets/index-DSGOF4P5.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-D8ciYDyU.css">
+    <script type="module" crossorigin src="./assets/index-BXHgeXcc.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DrjEtvMZ.css">
   </head>
   <body>
-    <canvas id="gl" aria-label="3D 웹 책자"></canvas>
-    <div id="vig"></div>
+    <!-- 1. 초기 업로드 화면 (먼저 보이는 화면) -->
+    <main id="uploadScreen" class="upload-screen">
+      <header class="up-header">
+        <a href="../" class="up-brand">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path d="M3 5.5c3-1.5 6-1.5 9 0v14c-3-1.5-6-1.5-9 0z" fill="#d9772b" />
+            <path d="M21 5.5c-3-1.5-6-1.5-9 0v14c3-1.5 6-1.5 9 0z" fill="#2a1e17" />
+          </svg>
+          <span>LCO Pagecraft</span>
+        </a>
+        <div class="up-nav">
+          <a href="../#samples" class="up-link">완성 샘플 보기</a>
+          <a href="https://kmong.com/gig/853349" target="_blank" rel="noopener" class="up-cta-sm">제작 문의</a>
+        </div>
+      </header>
 
-    <div id="brand">
-      <a href="../" class="brand-link" title="LCO Pagecraft 메인으로">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M3 5.5c3-1.5 6-1.5 9 0v14c-3-1.5-6-1.5-9 0z" style="fill: var(--mk1)" />
-          <path d="M21 5.5c-3-1.5-6-1.5-9 0v14c3-1.5 6-1.5 9 0z" style="fill: var(--mk2)" />
-        </svg>
-        <span>
-          LCO Pagecraft
-          <small id="fileSubtitle">샘플 카탈로그 · 앞 6페이지 무료 체험</small>
-        </span>
-      </a>
+      <section class="up-center">
+        <p class="up-kicker">무료 3D 책자 미리보기</p>
+        <h1>내 PDF를 올리면<br>책상 위 3D 책자로 바로 만들어 봅니다</h1>
+        <p class="up-desc">
+          기존 PDF나 이미지(PNG·JPG)를 올리면 앞 6페이지까지 3D 입체 책자로 변환됩니다.<br />
+          올린 파일은 서버에 저장되지 않고 브라우저 안에서만 처리됩니다.
+        </p>
+
+        <div id="dropzone" class="up-dropzone" tabindex="0" role="button" aria-label="PDF 또는 이미지 업로드">
+          <input
+            id="fileInput"
+            type="file"
+            accept=".pdf,application/pdf,image/png,image/jpeg,image/webp"
+            multiple
+            hidden
+          />
+          <svg class="up-doc-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="12" y1="18" x2="12" y2="12" />
+            <polyline points="9 15 12 12 15 15" />
+          </svg>
+          <strong>PDF 또는 이미지(PNG·JPG)를 여기에 끌어다 놓으세요</strong>
+          <span>여러 장의 이미지를 올리면 파일명 순서대로 한 권으로 묶어줍니다</span>
+          <div class="up-actions">
+            <button type="button" id="pickFileBtn" class="up-btn-main">내 PDF · 이미지 선택하기</button>
+            <button type="button" id="sampleBtn" class="up-btn-sub">샘플 파일로 먼저 테스트</button>
+          </div>
+
+          <div id="uploadProgress" class="up-progress" hidden>
+            <span id="uploadProgressText">페이지를 변환하고 있습니다...</span>
+            <div class="up-progress-track"><div id="uploadProgressFill"></div></div>
+          </div>
+        </div>
+
+        <p id="uploadError" class="up-error" hidden></p>
+
+        <div class="up-notes">
+          <span>앞 6페이지 무료 변환</span>
+          <span>가로형 · 세로형 비율 자동 맞춤</span>
+          <span>책 넘김 효과음 · 드래그 회전 지원</span>
+        </div>
+      </section>
+    </main>
+
+    <!-- 2. 3D 책자 뷰어 화면 (파일 업로드 후 전환) -->
+    <div id="viewerScreen" class="viewer-screen" hidden>
+      <canvas id="gl" aria-label="3D 웹 책자"></canvas>
+      <div id="vig"></div>
+
+      <div id="brand">
+        <a href="../" class="brand-link" title="LCO Pagecraft 메인으로">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 5.5c3-1.5 6-1.5 9 0v14c-3-1.5-6-1.5-9 0z" style="fill: var(--mk1)" />
+            <path d="M21 5.5c-3-1.5-6-1.5-9 0v14c3-1.5 6-1.5 9 0z" style="fill: var(--mk2)" />
+          </svg>
+          <span>
+            LCO Pagecraft
+            <small id="fileSubtitle">앞 6페이지 무료 체험</small>
+          </span>
+        </a>
+      </div>
+
+      <div id="tools">
+        <button class="tool tool-primary" id="reuploadBtn" type="button">다른 파일 올리기</button>
+        <button class="tool" id="origBtn" type="button">원문 보기</button>
+        <button class="tool" id="qrBtn" type="button">정식 제작 · QR</button>
+      </div>
+
+      <p id="hint">끌어서 3D 책을 돌려 보고, 클릭이나 › 로 한 장씩 넘겨 보세요</p>
+
+      <div id="bar" role="toolbar" aria-label="책 조작">
+        <button id="tocBtn" type="button" aria-label="목차">☰</button>
+        <button id="prev" type="button" aria-label="이전 장">‹</button>
+        <span id="lab" aria-live="polite"><b>1</b> / 7</span>
+        <button id="next" type="button" aria-label="다음 장">›</button>
+        <button id="bigBtn" type="button" aria-label="크게 보기">⤢</button>
+        <button id="snd" type="button" aria-label="효과음" aria-pressed="true">♪</button>
+        <button id="again" type="button" hidden>처음으로</button>
+      </div>
     </div>
 
-    <div id="tools">
-      <input
-        id="fileInput"
-        type="file"
-        accept=".pdf,application/pdf,image/png,image/jpeg,image/webp"
-        multiple
-        hidden
-      />
-      <button class="tool tool-primary" id="uploadBtn" type="button">내 PDF · 이미지 올리기</button>
-      <button class="tool" id="origBtn" type="button">원문 보기</button>
-      <button class="tool" id="qrBtn" type="button">정식 제작 · QR</button>
-    </div>
-
-    <div id="progressToast" class="progress-toast" hidden>
-      <span id="progressText">페이지를 불러오는 중...</span>
-      <div class="progress-bar"><div id="progressFill"></div></div>
-    </div>
-
-    <p id="hint">끌어서 3D 책을 돌려 보고, 클릭이나 › 로 한 장씩 넘겨 보세요 · PDF 파일을 화면에 바로 끌어다 놓을 수 있습니다</p>
-
-    <div id="bar" role="toolbar" aria-label="책 조작">
-      <button id="tocBtn" type="button" aria-label="목차">☰</button>
-      <button id="prev" type="button" aria-label="이전 장">‹</button>
-      <span id="lab" aria-live="polite"><b>1</b> / 7</span>
-      <button id="next" type="button" aria-label="다음 장">›</button>
-      <button id="bigBtn" type="button" aria-label="크게 보기">⤢</button>
-      <button id="snd" type="button" aria-label="효과음" aria-pressed="true">♪</button>
-      <button id="again" type="button" hidden>처음으로</button>
-    </div>
-
-    <!-- Drop overlay -->
+    <!-- Drop overlay (뷰어 상태에서도 새 파일 드롭 가능) -->
     <div id="dropOverlay" class="drop-overlay" hidden>
       <div class="drop-box">
         <strong>PDF 또는 이미지(PNG·JPG)를 놓아주세요</strong>
@@ -68,7 +120,7 @@
       <div id="tocBox">
         <div class="toc-head">
           <h2>목차</h2>
-          <button type="button" id="tocSampleBtn" class="toc-sample-btn">기본 샘플 다시 보기</button>
+          <button type="button" id="tocBackBtn" class="toc-sample-btn">업로드 화면으로</button>
         </div>
         <div id="tocGrid"></div>
       </div>
