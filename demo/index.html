@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>LCO Pagecraft · 내 PDF 무료 3D 책자 만들기</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700&display=swap" />
-    <script type="module" crossorigin src="./assets/index-DrvSMuif.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-W83SSrJ9.css">
+    <script type="module" crossorigin src="./assets/index-CSOPDWbJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Cikzjn4y.css">
   </head>
   <body>
     <!-- 1. 초기 업로드 화면 (먼저 보이는 화면) -->
@@ -20,15 +20,19 @@
           <span>LCO Pagecraft</span>
         </a>
         <div class="up-nav">
-          <a href="../#samples" class="up-link">완성 샘플 보기</a>
-          <a href="https://kmong.com/gig/853349" target="_blank" rel="noopener" class="up-cta-sm">제작 문의</a>
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" class="lang-btn active" data-lang="ko">한국어</button>
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
+          </div>
+          <a id="upSamplesLink" href="../#samples" class="up-link">완성 샘플 보기</a>
+          <a id="upContactBtn" href="https://kmong.com/gig/853349" target="_blank" rel="noopener" class="up-cta-sm">제작 문의</a>
         </div>
       </header>
 
       <section class="up-center">
-        <p class="up-kicker">무료 3D 책자 미리보기</p>
-        <h1>내 PDF를 올리면<br>책상 위 3D 책자로 바로 만들어 봅니다</h1>
-        <p class="up-desc">
+        <p id="upKicker" class="up-kicker">무료 3D 책자 미리보기</p>
+        <h1 id="upTitle">내 PDF를 올리면<br>책상 위 3D 책자로 바로 만들어 봅니다</h1>
+        <p id="upDesc" class="up-desc">
           기존 PDF나 이미지(PNG·JPG)를 올리면 앞 2페이지까지 3D 입체 책자로 변환됩니다.<br />
           올린 파일은 서버에 저장되지 않으며, 무료 체험에는 LCO Pagecraft 워터마크가 적용됩니다.
         </p>
@@ -47,8 +51,8 @@
             <line x1="12" y1="18" x2="12" y2="12" />
             <polyline points="9 15 12 12 15 15" />
           </svg>
-          <strong>PDF 또는 이미지(PNG·JPG)를 여기에 끌어다 놓으세요</strong>
-          <span>여러 장의 이미지를 올리면 파일명 순서대로 한 권으로 묶어줍니다</span>
+          <strong id="dropStrong">PDF 또는 이미지(PNG·JPG)를 여기에 끌어다 놓으세요</strong>
+          <span id="dropSub">여러 장의 이미지를 올리면 파일명 순서대로 한 권으로 묶어줍니다</span>
           <div class="up-actions">
             <button type="button" id="pickFileBtn" class="up-btn-main">내 PDF · 이미지 선택하기</button>
             <button type="button" id="sampleBtn" class="up-btn-sub">샘플 파일로 먼저 테스트</button>
@@ -63,9 +67,9 @@
         <p id="uploadError" class="up-error" hidden></p>
 
         <div class="up-notes">
-          <span>앞 2페이지 무료 변환</span>
-          <span>처음엔 2페이지 전체 · 다음 누르면 한 장씩 확대</span>
-          <span>무료 체험 전용 워터마크 · 다운로드 제한</span>
+          <span id="note1">앞 2페이지 무료 변환</span>
+          <span id="note2">처음엔 2페이지 전체 · 다음 누르면 한 장씩 확대</span>
+          <span id="note3">무료 체험 전용 워터마크 · 다운로드 제한</span>
         </div>
       </section>
     </main>
@@ -89,6 +93,10 @@
       </div>
 
       <div id="tools">
+        <div class="lang-switch lang-switch-viewer" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="ko">한국어</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
         <button class="tool tool-primary" id="reuploadBtn" type="button">다른 파일 올리기</button>
         <button class="tool" id="motionBtn" type="button" aria-pressed="true">모션: 켜짐</button>
         <button class="tool" id="origBtn" type="button">원문 보기</button>
@@ -114,8 +122,8 @@
     <!-- Drop overlay (뷰어 상태에서도 새 파일 드롭 가능) -->
     <div id="dropOverlay" class="drop-overlay" hidden>
       <div class="drop-box">
-        <strong>PDF 또는 이미지(PNG·JPG)를 놓아주세요</strong>
-        <p>앞 6페이지까지 즉시 3D 책자로 변환됩니다 (서버 전송 없음)</p>
+        <strong id="dropOverlayStrong">PDF 또는 이미지(PNG·JPG)를 놓아주세요</strong>
+        <p id="dropOverlaySub">앞 2페이지까지 즉시 3D 책자로 변환됩니다 (서버 전송 없음)</p>
       </div>
     </div>
 
@@ -123,7 +131,7 @@
     <div id="toc" class="modal" role="dialog" aria-modal="true" aria-label="목차" hidden>
       <div id="tocBox">
         <div class="toc-head">
-          <h2>목차</h2>
+          <h2 id="tocTitle">목차</h2>
           <button type="button" id="tocBackBtn" class="toc-sample-btn">업로드 화면으로</button>
         </div>
         <div id="tocGrid"></div>
@@ -160,22 +168,22 @@
     <div id="upgradeModal" class="modal" role="dialog" aria-modal="true" aria-label="정식 제작 안내" hidden>
       <div class="upgrade-box">
         <button type="button" id="upgradeClose" class="upgrade-x" aria-label="닫기">✕</button>
-        <p class="upgrade-kicker">LCO Pagecraft 정식 제작</p>
+        <p id="upgradeKicker" class="upgrade-kicker">LCO Pagecraft 정식 제작</p>
         <h2 id="upgradeTitle">이 3D 책자 그대로 실제 배포용으로 완성해 드립니다</h2>
         <p id="upgradeDesc" class="upgrade-desc">
           무료 체험에서는 앞 2페이지와 LCO 워터마크가 적용되며 다운로드가 제한됩니다. 정식 제작 시 전체 페이지 변환부터 워터마크 제거, 요약 영상, 예약·결제 버튼, 전용 URL과 QR 코드까지 제작해 드립니다.
         </p>
-        <ul class="upgrade-list">
+        <ul id="upgradeList" class="upgrade-list">
           <li>페이지 수 제한 없이 전체 3D 책자 변환</li>
           <li>미리보기 표시 제거 및 브랜드 컬러 맞춤</li>
           <li>원문 보기 · 요약 영상 · 예약/결제 버튼 연결</li>
           <li>PC·모바일 겸용 웹 주소 및 매장용 QR 발급</li>
         </ul>
         <div class="upgrade-actions">
-          <a href="https://kmong.com/gig/853349" target="_blank" rel="noopener" class="up-btn-primary">
+          <a id="upgradePrimary" href="https://kmong.com/gig/853349" target="_blank" rel="noopener" class="up-btn-primary">
             크몽에서 정식 제작 신청하기
           </a>
-          <a href="../#price" class="up-btn-secondary">
+          <a id="upgradeSecondary" href="../#price" class="up-btn-secondary">
             패키지 가격표 보기
           </a>
         </div>
