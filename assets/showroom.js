@@ -12,10 +12,16 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const small = innerWidth < 760;
 
 const SAMPLES = [
+  // the kids' art book opens first: Soli's book for Korean visitors, Jenna's Art Book for every other language
+  { key: 'kids', name: '아이 그림책', title: '솔이의 반짝반짝 작품집', url: 'samples/kids/', n: 8, portrait: true, cover: 0xf2c94c, motion: false },
+  { key: 'kids-en', name: '아이 그림책', title: "Jenna's Art Book", url: 'samples/en/kids/', n: 8, portrait: true, cover: 0xc9b3ee, motion: false },
   { key: 'report', name: '사업 보고서', title: '모노그램 커피 3분기 사업 보고서', url: 'samples/report/', n: 8, portrait: false, cover: 0x3b2a20 },
   { key: 'menu', name: 'QR 메뉴판', title: '모노그램 커피 QR 3D 메뉴판', url: 'samples/menu/', n: 8, portrait: true, cover: 0x2b1d14 },
 ];
-const START = 0; // the business report opens first; the QR menu is one button away
+const KIDS_EN = 1;
+// the "kids' art book" button (data-go 0) shows the book in the visitor's language
+const goIdx = (i) => (i === 0 && (window.LCO_LANG || 'ko') !== 'ko' ? KIDS_EN : i);
+const START = goIdx(0);
 
 // ---------- renderer / scene ----------
 let renderer;
@@ -105,9 +111,9 @@ const plaque = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 0.25), plaqueMat); pl
 function plaqueFor(s) {
   plaqueMat.map = canvasTex(1024, 256, (g, w, h) => {
     g.fillStyle = '#14171d'; g.fillRect(0, 0, w, h);
-    g.fillStyle = '#4DA6FF'; g.font = `600 46px ${FONT}`; g.fillText(s.name, 56, 104);
+    g.fillStyle = '#4DA6FF'; g.font = `600 46px ${FONT}`; g.fillText(T(s.name), 56, 104);
     g.fillStyle = 'rgba(255,255,255,.82)'; g.font = `500 40px ${FONT}`;
-    let t = s.title; while (g.measureText(t).width > w - 112) t = t.slice(0, -2) + '…'; g.fillText(t, 56, 180);
+    let t = T(s.title); while (g.measureText(t).width > w - 112) t = t.slice(0, -2) + '…'; g.fillText(t, 56, 180);
   }); plaqueMat.needsUpdate = true;
 }
 const spotTarget = new THREE.Object3D(); spotTarget.position.set(0, 1.25, 0); ped.add(spotTarget); spot.target = spotTarget;
@@ -168,7 +174,7 @@ function Page(sample, n) { // n = 1-based page number
   };
   p.load = () => {
     if (p.loading) return p.loading;
-    p.loading = Promise.all([animReady, motionFor(sample.key)]).then(async ([, motion]) => {
+    p.loading = Promise.all([animReady, sample.motion === false ? null : motionFor(sample.key)]).then(async ([, motion]) => {
       const rects = ANIM[sample.key] && ANIM[sample.key][n];
       p.mo = motion && motion.pages[n] ? Object.assign({ bg: motion.bg }, motion.pages[n]) : null; p.chartDelay = motion?.chartDelay;
       const photoLoads = (p.mo?.photos || []).map(ph => img(dir + ph.src).catch(() => null));
@@ -324,17 +330,17 @@ function applyLights() {
 // ---------- UI ----------
 const ui = {
   update() {
-    bar.querySelectorAll('[data-go]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.go === cur)));
+    bar.querySelectorAll('[data-go]').forEach(b => b.setAttribute('aria-pressed', String(goIdx(+b.dataset.go) === cur)));
     const open = bar.querySelector('.sr-open'); if (cur >= 0) { open.href = SAMPLES[cur].url; open.querySelector('span').textContent = T(SAMPLES[cur].name + ' 열기'); }
     bar.querySelector('[data-light]').textContent = T(night ? '조명: 밤' : '조명: 낮');
   }
 };
-window.addEventListener('lco-lang', () => { const old = tagMat.map; tagMat.map = tagTex(); tagMat.needsUpdate = true; if (old) old.dispose(); ui.update(); });
+window.addEventListener('lco-lang', () => { const old = tagMat.map; tagMat.map = tagTex(); tagMat.needsUpdate = true; if (old) old.dispose(); if (cur >= 0) plaqueFor(SAMPLES[cur]); ui.update(); if ((cur === 0 || cur === KIDS_EN) && goIdx(0) !== cur) pick(goIdx(0)); });
 let auto = 2.2, held = 0; // auto: seconds until the next automatic turn; held: pause after the visitor turns a page
 function turn(d) { const b = books[cur]; if (!b) return; if (!b.flip(d) && d > 0) b.flip(-1); held = 7; }
 bar.addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.go !== undefined) pick(+b.dataset.go);
+  if (b.dataset.go !== undefined) pick(goIdx(+b.dataset.go));
   else if (b.dataset.flip) turn(+b.dataset.flip);
   else if (b.dataset.light !== undefined) setLight(!night);
   else if (b.dataset.full !== undefined) { if (document.fullscreenElement) document.exitFullscreen(); else (root.requestFullscreen || root.webkitRequestFullscreen)?.call(root); }

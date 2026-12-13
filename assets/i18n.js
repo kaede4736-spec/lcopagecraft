@@ -209,7 +209,7 @@
     ['대표', 'Owner', '代表', '负责人'],
     ['© LCO Pagecraft · 모든 샘플은 가상 자료입니다', '© LCO Pagecraft · All samples are fictional', '© LCO Pagecraft · サンプルはすべて架空の資料です', '© LCO Pagecraft · 所有样例均为虚构资料'],
     // attributes (alt / aria-label)
-    ['조명 아래 놓인 3D 책 샘플. 사업 보고서와 QR 메뉴판을 골라 볼 수 있고, 페이지가 넘어가며 숫자와 표, 그래프가 차례로 나타납니다.', '3D book samples under a spotlight. Choose the business report or the QR menu; as pages turn, numbers, tables and charts appear one after another.', '照明の下に置かれた3Dブックのサンプル。事業報告書とQRメニューを選べて、ページがめくれると数字・表・グラフが順に現れます。', '灯光下的3D书册样例。可选择业务报告或二维码菜单，翻页时数字、表格和图表依次出现。'],
+    ['조명 아래 놓인 3D 책 샘플. 아이 그림책, 사업 보고서, QR 메뉴판을 골라 볼 수 있고, 페이지가 차례로 넘어갑니다.', '3D book samples under a spotlight. Choose the kids’ art book, the business report or the QR menu, and watch the pages turn.', '照明の下に置かれた3Dブックのサンプル。子どもの絵本・事業報告書・QRメニューを選べて、ページが順にめくれます。', '灯光下的3D书册样例。可选择儿童画册、业务报告或二维码菜单，页面会依次翻动。'],
     ['쇼룸 조작', 'Showroom controls', 'ショールーム操作', '展厅控制'],
     ['이전 페이지', 'Previous page', '前のページ', '上一页'],
     ['다음 페이지', 'Next page', '次のページ', '下一页'],
@@ -223,6 +223,12 @@
     ['커피 로스터리 분기 사업 보고서 샘플', 'Coffee roastery quarterly business report sample', 'コーヒー焙煎所の四半期事業報告書サンプル', '咖啡烘焙坊季度业务报告样例'],
     ['보장분석 리포트 샘플 요약 영상', 'Coverage review report sample summary video', '保障分析レポートサンプルの要約動画', '保障分析报告样例摘要视频'],
     // strings set by scripts (showroom bar, copy button, 3D wall text)
+    ['아이 그림책', 'Kids’ art book', '子どもの絵本', '儿童画册'],
+    ['아이 그림책 열기', 'Open kids’ art book', '子どもの絵本を開く', '打开儿童画册'],
+    ['<span>아이 그림책 열기</span> ↗', '<span>Open kids’ art book</span> ↗', '<span>子どもの絵本を開く</span> ↗', '<span>打开儿童画册</span> ↗'],
+    ['솔이의 반짝반짝 작품집', 'Soli’s Sparkly Art Book', 'ソリのキラキラ作品集', 'Soli的闪亮作品集'],
+    ['모노그램 커피 3분기 사업 보고서', 'Monogram Coffee Q3 business report', 'モノグラム・コーヒー 第3四半期 事業報告書', 'Monogram Coffee 第三季度业务报告'],
+    ['모노그램 커피 QR 3D 메뉴판', 'Monogram Coffee QR 3D menu', 'モノグラム・コーヒー QR 3Dメニュー', 'Monogram Coffee 二维码3D菜单'],
     ['사업 보고서 열기', 'Open business report', '事業報告書を開く', '打开业务报告'],
     ['QR 메뉴판 열기', 'Open QR menu', 'QRメニューを開く', '打开二维码菜单'],
     ['조명: 낮', 'Light: day', '照明：昼', '灯光：日'],
