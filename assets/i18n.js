@@ -224,6 +224,8 @@
     ['보장분석 리포트 샘플 요약 영상', 'Coverage review report sample summary video', '保障分析レポートサンプルの要約動画', '保障分析报告样例摘要视频'],
     // strings set by scripts (showroom bar, copy button, 3D wall text)
     ['아이 그림책', 'Kids’ art book', '子どもの絵本', '儿童画册'],
+    ['아이 그림책 샘플', 'Kids’ art book sample', '子どもの絵本のサンプル', '儿童画册样例'],
+    ['눌러서 책 넘겨 보기', 'Tap to turn the pages', 'タップしてページをめくる', '点击翻阅本书'],
     ['아이 그림책 열기', 'Open kids’ art book', '子どもの絵本を開く', '打开儿童画册'],
     ['<span>아이 그림책 열기</span> ↗', '<span>Open kids’ art book</span> ↗', '<span>子どもの絵本を開く</span> ↗', '<span>打开儿童画册</span> ↗'],
     ['솔이의 반짝반짝 작품집', 'Soli’s Sparkly Art Book', 'ソリのキラキラ作品集', 'Soli的闪亮作品集'],
@@ -288,6 +290,10 @@
       e.setAttribute('src', l === 'ko' ? e.dataset.koSrc : e.dataset.intlSrc);
     });
     [].forEach.call(document.querySelectorAll('a[href^="demo/"]'), function (e) { e.setAttribute('href', 'demo/?lang=' + l); });
+    [].forEach.call(document.querySelectorAll('iframe[data-live-ko]'), function (f) {
+      var want = l === 'ko' ? f.getAttribute('data-live-ko') : f.getAttribute('data-live-intl');
+      if (f.getAttribute('src') !== want) f.setAttribute('src', want);
+    });
     document.documentElement.lang = HTML_LANG[l];
     var m = META[l], d = document.querySelector('meta[name="description"]');
     document.title = m ? m[0] : ko.title; if (d) d.content = m ? m[1] : ko.desc;

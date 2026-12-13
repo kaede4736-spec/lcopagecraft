@@ -13,8 +13,8 @@ const small = innerWidth < 760;
 
 const SAMPLES = [
   // the kids' art book opens first: Soli's book for Korean visitors, Jenna's Art Book for every other language
-  { key: 'kids', name: '아이 그림책', title: '솔이의 반짝반짝 작품집', url: 'samples/kids/', n: 8, portrait: true, cover: 0xf2c94c, motion: false },
-  { key: 'kids-en', name: '아이 그림책', title: "Jenna's Art Book", url: 'samples/en/kids/', n: 8, portrait: true, cover: 0xc9b3ee, motion: false },
+  { key: 'kids', name: '아이 그림책', title: '솔이의 반짝반짝 작품집', url: 'samples/kids/', n: 8, portrait: true, cover: 0xf2c94c, motion: false, live: true },
+  { key: 'kids-en', name: '아이 그림책', title: "Jenna's Art Book", url: 'samples/en/kids/', n: 8, portrait: true, cover: 0xc9b3ee, motion: false, live: true },
   { key: 'report', name: '사업 보고서', title: '모노그램 커피 3분기 사업 보고서', url: 'samples/report/', n: 8, portrait: false, cover: 0x3b2a20 },
   { key: 'menu', name: 'QR 메뉴판', title: '모노그램 커피 QR 3D 메뉴판', url: 'samples/menu/', n: 8, portrait: true, cover: 0x2b1d14 },
 ];
@@ -283,12 +283,27 @@ function sfx() {
 
 // ---------- which book is on the stand ----------
 let cur = -1, swap = null;
+// the kids' art books are shown as the real book (an iframe of the sample page), not rebuilt in the gallery
+let liveEl = null, live = false;
+function showLive(s) {
+  liveEl = liveEl || view.querySelector('.sr-live');
+  const f = liveEl.querySelector('iframe'), src = s.url + '?s=1';
+  if (f.getAttribute('src') !== src) f.setAttribute('src', src);
+  live = true; root.classList.add('sr-livemode');
+}
+function hideLive() { if (!live) return; live = false; root.classList.remove('sr-livemode'); kick(); }
 function pick(i) {
-  if (i === cur || swap) return;
-  const old = cur; cur = i; books[i].warm(); plaqueFor(SAMPLES[i]); ui.update();
+  if (i === cur || (swap && !SAMPLES[i].live)) return;
+  const old = cur; cur = i; ui.update();
+  if (SAMPLES[i].live) {
+    if (swap) { books[swap.neu].g.visible = false; if (swap.old >= 0) books[swap.old].g.visible = false; swap = null; }
+    showLive(SAMPLES[i]); if (old >= 0 && !SAMPLES[old].live) books[old].g.visible = false; return;
+  }
+  hideLive();
+  books[i].warm(); plaqueFor(SAMPLES[i]);
   pushT = 0; pushHold = 0; // step back to the wide view while the books change
   look.y = restY(books[i].ph) - 0.12;
-  swap = { t: 0, old, neu: i };
+  swap = { t: 0, old: old >= 0 && SAMPLES[old].live ? -1 : old, neu: i };
   books[i].reset(0); books[i].g.visible = true; books[i].g.position.y = -1.1;
   auto = 0.6; // the new book opens shortly after it arrives
 }
@@ -337,7 +352,7 @@ const ui = {
 };
 window.addEventListener('lco-lang', () => { const old = tagMat.map; tagMat.map = tagTex(); tagMat.needsUpdate = true; if (old) old.dispose(); if (cur >= 0) plaqueFor(SAMPLES[cur]); ui.update(); if ((cur === 0 || cur === KIDS_EN) && goIdx(0) !== cur) pick(goIdx(0)); });
 let auto = 2.2, held = 0; // auto: seconds until the next automatic turn; held: pause after the visitor turns a page
-function turn(d) { const b = books[cur]; if (!b) return; if (!b.flip(d) && d > 0) b.flip(-1); held = 7; }
+function turn(d) { const b = books[cur]; if (!b || live) return; if (!b.flip(d) && d > 0) b.flip(-1); held = 7; }
 bar.addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.go !== undefined) pick(goIdx(+b.dataset.go));
@@ -393,11 +408,11 @@ document.addEventListener('fullscreenchange', () => setTimeout(() => { resize();
 
 // ---------- loop ----------
 let inView = true, last = performance.now(), t0 = last, running = false, simT = 0, opening = 0;
-function kick() { if (running || !inView || document.hidden) return; running = true; last = performance.now(); requestAnimationFrame(loop); }
+function kick() { if (running || live || !inView || document.hidden) return; running = true; last = performance.now(); requestAnimationFrame(loop); }
 new IntersectionObserver(es => { inView = es[0].isIntersecting; kick(); }, { threshold: 0.02 }).observe(root);
 document.addEventListener('visibilitychange', kick);
 function loop(now) {
-  if (!inView || document.hidden) { running = false; return; }
+  if (live || !inView || document.hidden) { running = false; return; }
   const dt = Math.min(0.05, (now - last) / 1000); last = now; frame(dt, (now - t0) / 1000); requestAnimationFrame(loop);
 }
 function frame(dt, time) {

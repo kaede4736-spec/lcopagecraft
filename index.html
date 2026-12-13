@@ -95,7 +95,7 @@ ul{padding:0;list-style:none}
 .sr-copy::before{content:"";position:absolute;inset:0 45% 0 0;background:linear-gradient(90deg,rgba(10,15,28,.82),rgba(10,15,28,0));pointer-events:none}
 .sr-copy .hero-copy{position:relative}
 .sr-bar{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);display:flex;gap:8px;align-items:center;padding:8px;border-radius:14px;background:rgba(12,17,28,.78);backdrop-filter:blur(12px);border:1px solid var(--navy-line);max-width:calc(100% - 32px);overflow-x:auto;scrollbar-width:none;opacity:0;transition:opacity .6s ease .4s}
-.showroom.sr-ready .sr-bar{opacity:1}
+.showroom.sr-ready .sr-bar,.showroom.sr-livemode .sr-bar{opacity:1}
 .sr-bar .grp{display:flex;gap:4px;flex:none}
 .sr-bar .grp+.grp{padding-left:8px;border-left:1px solid var(--navy-line)}
 .sr-bar button,.sr-bar a{font:500 14px/1 var(--font);color:rgba(255,255,255,.78);background:transparent;border:0;border-radius:8px;padding:10px 12px;cursor:pointer;white-space:nowrap;text-decoration:none;transition:background .2s,color .2s}
@@ -108,6 +108,14 @@ ul{padding:0;list-style:none}
 .showroom.sr-ready .sr-hint{opacity:1}
 .showroom.sr-focused .sr-hint{opacity:0}
 .showroom:fullscreen{max-height:none}
+.sr-live{position:absolute;top:350px;bottom:92px;left:50%;width:min(1040px,92vw);transform:translateX(-50%);border-radius:18px;overflow:hidden;background:#f6f1e6;box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.08);display:none}
+.showroom.sr-livemode .sr-live{display:block}
+.sr-live iframe{display:block;width:100%;height:100%;border:0}
+.sr-shield{display:none;position:absolute;inset:0;border:0;background:transparent;cursor:pointer}
+.sr-shield span{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);font:600 13px/1 var(--font);color:#fff;background:rgba(12,17,28,.72);padding:10px 14px;border-radius:999px;white-space:nowrap}
+@media (hover:none){.sr-shield{display:block}.sr-live.on .sr-shield{display:none}}
+.showroom.sr-livemode .sr-view canvas{opacity:0!important;pointer-events:none}
+.showroom.sr-livemode .sr-bar .pager button,.showroom.sr-livemode .sr-bar [data-light],.showroom.sr-livemode .sr-hint{display:none}
 .showroom:fullscreen .sr-copy,.showroom:fullscreen .sr-hint{display:none}
 .hero .facts{margin-top:0}
 /* wide screens: text centred on top, the book centred below it */
@@ -139,6 +147,7 @@ html.sr-day .nav:not(.solid) .logo img{filter:none}
   .sr-copy{position:relative;inset:auto;padding-top:108px;order:0}
   .sr-copy::before{display:none}
   .sr-view{position:relative;inset:auto;height:62vh;height:62svh;min-height:420px;margin-top:24px;order:1}
+  .sr-live{top:0;bottom:84px;left:12px;right:12px;width:auto;transform:none;border-radius:14px}
   .sr-bar{bottom:16px;left:16px;right:16px;transform:none;max-width:none}
   .sr-hint{display:none}
 }
@@ -374,8 +383,8 @@ html.js .rv{transform:translateY(28px)}
 </div></nav>
 
 <header class="hero" id="top">
-  <div class="showroom" id="showroom">
-    <div class="sr-view" aria-label="조명 아래 놓인 3D 책 샘플. 아이 그림책, 사업 보고서, QR 메뉴판을 골라 볼 수 있고, 페이지가 차례로 넘어갑니다."></div>
+  <div class="showroom sr-livemode" id="showroom">
+    <div class="sr-view" aria-label="조명 아래 놓인 3D 책 샘플. 아이 그림책, 사업 보고서, QR 메뉴판을 골라 볼 수 있고, 페이지가 차례로 넘어갑니다."><div class="sr-live"><iframe title="아이 그림책 샘플" data-live-ko="samples/kids/?s=1" data-live-intl="samples/en/kids/?s=1" allow="fullscreen; autoplay"></iframe><button type="button" class="sr-shield" onclick="this.parentNode.classList.add('on')"><span>눌러서 책 넘겨 보기</span></button></div></div>
     <div class="wrap sr-copy"><div class="hero-copy">
       <p class="kicker">PDF 대신 보내는 3D 웹 책자</p>
       <h1>PDF는 훑어보고, <br>책은 <b>끝까지</b> <br>넘겨 봅니다</h1>
@@ -551,7 +560,7 @@ html.js .rv{transform:translateY(28px)}
   <span class="copy">© LCO Pagecraft · 모든 샘플은 가상 자료입니다</span>
 </div></footer>
 
-<script src="assets/i18n.js?v=4"></script>
+<script src="assets/i18n.js?v=6"></script>
 <script>
 (function(){
   /* nav turns solid after the dark hero */
@@ -615,6 +624,6 @@ window.LCO_GA_ID = '';
 })();
 </script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<script type="module" src="assets/showroom.js?v=18"></script>
+<script type="module" src="assets/showroom.js?v=21"></script>
 </body>
 </html>
