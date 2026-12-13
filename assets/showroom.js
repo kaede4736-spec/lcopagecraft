@@ -76,9 +76,11 @@ function paintLogo(col) {
 logoImg.onload = () => paintLogo(night ? '#ffffff' : '#10141c');
 const logoMat = new THREE.MeshBasicMaterial({ map: logoTex, transparent: true, opacity: 0, fog: false });
 const logo = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 1.6 * 724 / 2172), logoMat); logo.position.set(0, 2.62, -6.05); scene.add(logo);
-const tagMat = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, fog: false, map: canvasTex(1024, 96, (g, w, h) => {
-  g.fillStyle = 'rgba(255,255,255,.62)'; g.font = `500 44px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('PPT·PDF를 책처럼 넘겨보는 3D 웹 책자', w / 2, h / 2);
-}) });
+const T = (s) => (window.LCO_T ? window.LCO_T(s) : s);
+const tagTex = () => canvasTex(1024, 96, (g, w, h) => {
+  g.fillStyle = 'rgba(255,255,255,.62)'; g.font = `500 44px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(T('PPT·PDF를 책처럼 넘겨보는 3D 웹 책자'), w / 2, h / 2);
+});
+const tagMat = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, fog: false, map: tagTex() });
 const tag = new THREE.Mesh(new THREE.PlaneGeometry(2.5, 0.235), tagMat); tag.position.set(0, 2.25, -6.05); scene.add(tag);
 
 // lights: everything starts dark and comes up in the opening
@@ -323,10 +325,11 @@ function applyLights() {
 const ui = {
   update() {
     bar.querySelectorAll('[data-go]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.go === cur)));
-    const open = bar.querySelector('.sr-open'); if (cur >= 0) { open.href = SAMPLES[cur].url; open.querySelector('span').textContent = SAMPLES[cur].name + ' 열기'; }
-    bar.querySelector('[data-light]').textContent = night ? '조명: 밤' : '조명: 낮';
+    const open = bar.querySelector('.sr-open'); if (cur >= 0) { open.href = SAMPLES[cur].url; open.querySelector('span').textContent = T(SAMPLES[cur].name + ' 열기'); }
+    bar.querySelector('[data-light]').textContent = T(night ? '조명: 밤' : '조명: 낮');
   }
 };
+window.addEventListener('lco-lang', () => { const old = tagMat.map; tagMat.map = tagTex(); tagMat.needsUpdate = true; if (old) old.dispose(); ui.update(); });
 let auto = 2.2, held = 0; // auto: seconds until the next automatic turn; held: pause after the visitor turns a page
 function turn(d) { const b = books[cur]; if (!b) return; if (!b.flip(d) && d > 0) b.flip(-1); held = 7; }
 bar.addEventListener('click', (e) => {
