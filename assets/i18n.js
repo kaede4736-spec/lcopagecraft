@@ -203,6 +203,7 @@
     ['제작 문의를 남겨 주시면 자료 검토 후, 크몽 안전결제 링크와 예상 제작 일정을 안내해 드립니다.', 'After reviewing your request and files, I’ll send a secure payment link (via Kmong, a Korean freelance marketplace) and an estimated schedule. Overseas clients can order on Fiverr or simply email me.', 'ご相談をいただくと資料を確認のうえ、Kmong（韓国のフリーランスマーケット）の安全決済リンクと制作予定をご案内します。海外のお客様はFiverrまたはメールでどうぞ。', '收到咨询并查看资料后，我会发送Kmong（韩国自由职业平台）的安全支付链接和预计制作时间。海外客户可通过Fiverr下单或直接发邮件。'],
     ['1분 간편 제작 문의 (무료)', '1-minute inquiry form (free)', '1分でできる制作のご相談（無料）', '1分钟快速咨询（免费）'],
     ['크몽 안전결제 바로가기', 'Pay securely on Kmong', 'Kmongで安全に決済', '前往Kmong安全支付'],
+    ['크몽 · 아이 그림 3D 책', 'Kids' art 3D book on Kmong', 'Kmong · 子どもの絵の3Dブック', 'Kmong · 儿童画作3D书'],
     ['서비스 소개서 3D로 보기', 'View our brochure in 3D', 'サービス紹介を3Dで見る', '以3D形式查看服务介绍'],
     // footer
     ['상호', 'Business', '屋号', '商号'],
