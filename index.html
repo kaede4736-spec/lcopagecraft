@@ -284,6 +284,35 @@ details p{padding:0 40px 24px 0;color:var(--mute);font-size:16px}
 .review .who a:hover{text-decoration:underline}
 .rev-empty{grid-column:1/-1;padding:44px 28px;text-align:center;background:#fff;border:1.5px dashed var(--line);border-radius:14px;color:var(--mute)}
 .rev-empty b{display:block;color:var(--ink);font-size:20px;font-weight:600;margin-bottom:6px}
+/* review form */
+.rev-form{margin-top:16px;padding:28px;background:#fff;border:1px solid var(--line);border-radius:14px;display:grid;gap:16px}
+.rev-form[hidden]{display:none}
+.rf-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.rf-field{display:grid;gap:8px;font-size:14px;font-weight:600;color:var(--mute)}
+.rf-field input,.rf-field select,.rf-field textarea{font:400 16px/1.6 var(--font);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:10px;padding:12px 14px;width:100%}
+.rf-field textarea{resize:vertical;min-height:132px}
+.rf-field select option{color:#0B1220}
+.rf-field input:focus,.rf-field select:focus,.rf-field textarea:focus{outline:none;border-color:var(--blue)}
+.rf-count{margin:-10px 0 0;text-align:right;font-size:13px;color:var(--faint)}
+.rf-stars{border:0;margin:0;padding:0}
+.rf-stars legend{font-size:14px;font-weight:600;color:var(--mute);margin-bottom:6px;padding:0}
+.rf-star-row{display:inline-flex;flex-direction:row-reverse;gap:4px}
+.rf-star-row input{position:absolute;opacity:0;width:1px;height:1px}
+.rf-star-row label{font-size:30px;line-height:1;cursor:pointer;color:rgba(255,255,255,.18);transition:color .15s}
+.rf-star-row input:checked~label,.rf-star-row label:hover,.rf-star-row label:hover~label{color:#4DA6FF}
+.rf-star-row input:focus-visible+label{outline:2px solid var(--blue);outline-offset:2px;border-radius:4px}
+.rf-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.rf-agree{display:flex;gap:10px;align-items:flex-start;font-size:15px;cursor:pointer}
+.rf-agree input{margin-top:5px;width:16px;height:16px;accent-color:var(--blue);flex:none}
+.rf-note{font-size:13px;color:var(--faint);margin:-6px 0 0}
+.rf-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.rf-cancel{font:600 15px/1 var(--font);color:var(--mute);background:none;border:0;cursor:pointer;padding:12px 8px}
+.rf-cancel:hover{color:var(--ink)}
+.rf-msg{margin:0;font-size:15px;min-height:1.6em}
+.rf-msg.ok{color:#4ADE80}
+.rf-msg.err{color:#F87171}
+#reviewSubmit[disabled]{opacity:.6;cursor:progress}
+@media(max-width:640px){.rf-grid{grid-template-columns:1fr}.rev-form{padding:22px}}
 @media(max-width:960px){.reviews{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.reviews{grid-template-columns:1fr}.review{padding:24px}}
 
@@ -335,6 +364,9 @@ main .en-row .links a{border-color:rgba(255,255,255,.16)}
 main .review,main .rev-empty{background:#121A2B;border-color:var(--line)}
 main .rev-empty{border-color:rgba(255,255,255,.16)}
 main .review .stars{color:#4DA6FF}
+main .rev-form{background:#121A2B;border-color:var(--line)}
+main .rf-field input,main .rf-field select,main .rf-field textarea{border-color:rgba(255,255,255,.16)}
+main .rf-field select{background:#121A2B}
 main .card:hover{border-color:rgba(255,255,255,.28)}
 main .card .th{background:#0A0F1C}
 main .card.cta{background:var(--blue);border-color:var(--blue)}
@@ -547,13 +579,41 @@ html.js .rv{transform:translateY(28px)}
 <section class="s band" id="reviews"><div class="wrap">
   <div class="head rv">
     <div><div class="idx"><span class="pg">06</span>후기</div><h2>받아 보신 분들이<br>남긴 이야기</h2></div>
-    <p>크몽·Fiverr·이메일로 받은 실제 후기만 옮겨 싣습니다. 남겨 주신 분이 동의한 후기만 올리고, 이름은 일부 가립니다.</p>
+    <p>크몽·Fiverr·이메일과 이 홈페이지로 받은 실제 후기만 싣습니다. 남겨 주신 분이 공개에 동의하고, 저희가 확인한 후기만 올립니다.</p>
   </div>
   <div class="reviews" id="reviewList" aria-live="polite">
     <div class="rev-empty" id="reviewEmpty"><b>첫 후기를 기다리고 있습니다</b><span>작업을 받아 보신 분의 후기가 이곳에 차례로 실립니다.</span></div>
   </div>
-  <div class="en-row rv"><div><h3>작업을 받아 보셨나요?</h3><p>짧은 한마디도 좋습니다. 보내 주신 후기는 확인한 뒤 이 공간에 실어 드립니다.</p></div>
-    <div class="links"><a href="mailto:thelcoworks@gmail.com?subject=%5BLCO%20Pagecraft%5D%20%ED%9B%84%EA%B8%B0"><b>MAIL</b>이메일로 후기 보내기 →</a><a href="https://kmong.com/gig/853349" target="_blank" rel="noopener noreferrer"><b>크몽</b>크몽 후기 보기 →</a></div></div>
+  <div class="en-row rv"><div><h3>작업을 받아 보셨나요?</h3><p>짧은 한마디도 좋습니다. 남겨 주신 후기는 확인한 뒤 이 공간에 실어 드립니다.</p></div>
+    <div class="links"><a href="mailto:thelcoworks@gmail.com?subject=%5BLCO%20Pagecraft%5D%20%ED%9B%84%EA%B8%B0" id="reviewOpen" aria-controls="reviewForm" aria-expanded="false"><b>WRITE</b>후기 쓰기 →</a><a href="https://kmong.com/gig/853349" target="_blank" rel="noopener noreferrer"><b>크몽</b>크몽 후기 보기 →</a></div></div>
+  <form class="rev-form" id="reviewForm" hidden novalidate>
+    <div class="rf-grid">
+      <label class="rf-field"><span>이름 (홈페이지에 그대로 보입니다)</span><input name="name" maxlength="30" autocomplete="off" required data-ph="예: 김○○ 사장님"></label>
+      <label class="rf-field"><span>받으신 작업</span><select name="product" required>
+        <option value="" data-ko="선택해 주세요">선택해 주세요</option>
+        <option value="menu" data-ko="QR 메뉴판">QR 메뉴판</option>
+        <option value="book" data-ko="3D 책자 (제안서·소개서·보고서)">3D 책자 (제안서·소개서·보고서)</option>
+        <option value="kids" data-ko="아이 그림 3D 책">아이 그림 3D 책</option>
+        <option value="other" data-ko="기타">기타</option>
+      </select></label>
+    </div>
+    <fieldset class="rf-stars"><legend>별점</legend>
+      <div class="rf-star-row">
+        <input type="radio" name="rating" value="5" id="rfS5" checked><label for="rfS5" aria-label="5점">★</label>
+        <input type="radio" name="rating" value="4" id="rfS4"><label for="rfS4" aria-label="4점">★</label>
+        <input type="radio" name="rating" value="3" id="rfS3"><label for="rfS3" aria-label="3점">★</label>
+        <input type="radio" name="rating" value="2" id="rfS2"><label for="rfS2" aria-label="2점">★</label>
+        <input type="radio" name="rating" value="1" id="rfS1"><label for="rfS1" aria-label="1점">★</label>
+      </div>
+    </fieldset>
+    <label class="rf-field"><span>후기</span><textarea name="body" rows="5" maxlength="1000" required data-ph="받아 보신 책자가 어땠는지, 손님·거래처 반응은 어땠는지 편하게 적어 주세요."></textarea></label>
+    <p class="rf-count" id="rfCount">0 / 1000</p>
+    <div class="rf-hp" aria-hidden="true"><label>website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <label class="rf-agree"><input type="checkbox" name="agree" required><span>적은 이름과 후기가 이 홈페이지에 공개되는 것에 동의합니다.</span></label>
+    <p class="rf-note">연락처나 아이 이름처럼 개인 정보는 적지 말아 주세요. 확인 후 승인된 후기만 공개됩니다.</p>
+    <div class="rf-actions"><button type="submit" class="btn primary" id="reviewSubmit">후기 보내기</button><button type="button" class="rf-cancel" id="reviewCancel">닫기</button></div>
+    <p class="rf-msg" id="reviewMsg" role="status" aria-live="polite"></p>
+  </form>
 </div></section>
 
 <section class="contact" id="contact"><div class="wrap">
@@ -605,7 +665,8 @@ window.lcoLiveCheck=function(f){var d;try{d=f.contentDocument}catch(e){return}
   var b=document.querySelector('.sr-bar [data-go="2"]');if(b)b.click();
 };
 </script>
-<script src="assets/i18n.js?v=7"></script>
+<script src="assets/i18n.js?v=8"></script>
+<script src="assets/reviews-config.js?v=1"></script>
 <script>
 /* reviews: real customer reviews only, kept in assets/reviews.json (see the note at the top of that file) */
 (function(){
@@ -635,11 +696,58 @@ window.lcoLiveCheck=function(f){var d;try{d=f.contentDocument}catch(e){return}
       list.appendChild(card);
     });
   }
+  /* Reviews written on this site live in Supabase (table public.reviews); only approved ones come back.
+     The address and public (anon) key go in assets/reviews-config.js. Without them the form falls back to e-mail. */
+  var CFG=window.LCO_REVIEWS||{}, DB=(CFG.url||'').replace(/\/+$/,''), KEY=CFG.anonKey||'', ON=!!(DB&&KEY);
+  var PROD={menu:'QR 메뉴판',book:'3D 책자 (제안서·소개서·보고서)',kids:'아이 그림 3D 책',other:'기타'};
+  function api(path,opt){ opt=opt||{}; var h={apikey:KEY}; if(/^eyJ/.test(KEY)) h.Authorization='Bearer '+KEY; /* legacy anon JWT; sb_publishable_ keys go in apikey only */ opt.headers=Object.assign(h,opt.headers||{}); return fetch(DB+'/rest/v1/'+path,opt); }
+  var fromFile=[], fromSite=[];
+  function merge(){ data=fromSite.concat(fromFile); render(); }
   fetch('assets/reviews.json',{cache:'no-cache'}).then(function(res){ return res.ok?res.json():{}; }).then(function(j){
-    data=(j&&Array.isArray(j.reviews)?j.reviews:[]).filter(function(r){ return r && r.show!==false && pick(r.text); });
-    render();
+    fromFile=(j&&Array.isArray(j.reviews)?j.reviews:[]).filter(function(r){ return r && r.show!==false && pick(r.text); });
+    merge();
   }).catch(function(){});
+  if(ON){
+    api('reviews?select=id,created_at,name,product,rating,body&order=created_at.desc&limit=60').then(function(res){ return res.ok?res.json():[]; }).then(function(rows){
+      fromSite=(Array.isArray(rows)?rows:[]).map(function(r){ return {name:r.name, product:T(PROD[r.product]||''), rating:r.rating, text:r.body, source:'홈페이지', date:(r.created_at||'').slice(0,7)}; });
+      merge();
+    }).catch(function(){});
+  }
   window.addEventListener('lco-lang',function(){ if(data.length) render(); });
+
+  /* write form */
+  var open=document.getElementById('reviewOpen'), form=document.getElementById('reviewForm');
+  if(!open||!form||!ON) return;   // not set up yet: the link stays a mailto
+  var msg=document.getElementById('reviewMsg'), btn=document.getElementById('reviewSubmit'), cnt=document.getElementById('rfCount');
+  function ph(){ [].slice.call(form.querySelectorAll('[data-ph]')).forEach(function(e){ e.placeholder=T(e.getAttribute('data-ph')); });
+    [].slice.call(form.querySelectorAll('option[data-ko]')).forEach(function(o){ o.textContent=T(o.getAttribute('data-ko')); });
+    [].slice.call(form.querySelectorAll('.rf-star-row label')).forEach(function(l){ var n=l.getAttribute('for').slice(-1); l.setAttribute('aria-label',T('별점')+' '+n+'/5'); }); }
+  ph(); window.addEventListener('lco-lang',ph);
+  function say(t,cls){ msg.textContent=t?T(t):''; msg.className='rf-msg'+(cls?' '+cls:''); }
+  open.addEventListener('click',function(e){ e.preventDefault(); var show=form.hidden; form.hidden=!show; open.setAttribute('aria-expanded',String(show)); if(show){ say(''); form.querySelector('input[name=name]').focus(); } });
+  document.getElementById('reviewCancel').addEventListener('click',function(){ form.hidden=true; open.setAttribute('aria-expanded','false'); open.focus(); });
+  form.elements['body'].addEventListener('input',function(){ cnt.textContent=form.elements['body'].value.length+' / 1000'; });
+  var sent=0;
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(form.elements['website'].value) return;            // bots fill the hidden field
+    var name=form.elements['name'].value.trim(), prod=form.elements['product'].value, body=form.elements['body'].value.trim();
+    var r=form.querySelector('input[name=rating]:checked'), rating=r?+r.value:0;
+    if(!name){ say('이름을 적어 주세요.','err'); form.elements['name'].focus(); return; }
+    if(!prod){ say('받으신 작업을 골라 주세요.','err'); form.elements['product'].focus(); return; }
+    if(body.length<10){ say('후기를 10자 이상 적어 주세요.','err'); form.elements['body'].focus(); return; }
+    if(!form.elements['agree'].checked){ say('공개 동의에 체크해 주세요.','err'); form.elements['agree'].focus(); return; }
+    if(Date.now()-sent<60000){ say('잠시 후 다시 보내 주세요.','err'); return; }
+    btn.disabled=true; say('보내는 중입니다…');
+    api('reviews',{method:'POST',headers:{'Content-Type':'application/json',Prefer:'return=minimal'},
+      body:JSON.stringify({name:name.slice(0,30),product:prod,rating:rating,body:body.slice(0,1000),lang:L()})})
+    .then(function(res){
+      if(!res.ok) throw new Error(res.status);
+      sent=Date.now(); form.reset(); cnt.textContent='0 / 1000';
+      say('고맙습니다! 확인 후 이 공간에 실어 드리겠습니다.','ok');
+    }).catch(function(){ say('보내지 못했습니다. 잠시 후 다시 시도하시거나 thelcoworks@gmail.com 으로 보내 주세요.','err'); })
+    .then(function(){ btn.disabled=false; });
+  });
 })();
 </script>
 <script>
