@@ -580,12 +580,12 @@ html.js .rv{transform:translateY(28px)}
 <section class="s band" id="reviews"><div class="wrap">
   <div class="head rv">
     <div><div class="idx"><span class="pg">06</span>후기</div><h2>받아 보신 분들이<br>남긴 이야기</h2></div>
-    <p>크몽·Fiverr·이메일과 이 홈페이지로 받은 실제 후기만 싣습니다. 남겨 주신 분이 공개에 동의하고, 저희가 확인한 후기만 올립니다.</p>
+    <p>크몽·Fiverr·이메일과 이 홈페이지로 받은 실제 후기만 싣습니다. 모두 남겨 주신 분이 공개에 동의한 후기입니다.</p>
   </div>
   <div class="reviews" id="reviewList" aria-live="polite">
     <div class="rev-empty" id="reviewEmpty"><b>첫 후기를 기다리고 있습니다</b><span>작업을 받아 보신 분의 후기가 이곳에 차례로 실립니다.</span></div>
   </div>
-  <div class="en-row rv"><div><h3>작업을 받아 보셨나요?</h3><p>짧은 한마디도 좋습니다. 남겨 주신 후기는 확인한 뒤 이 공간에 실어 드립니다.</p></div>
+  <div class="en-row rv"><div><h3>작업을 받아 보셨나요?</h3><p>짧은 한마디도 좋습니다. 남겨 주신 후기는 바로 이 공간에 실립니다.</p></div>
     <div class="links"><a href="mailto:thelcoworks@gmail.com?subject=%5BLCO%20Pagecraft%5D%20%ED%9B%84%EA%B8%B0" id="reviewOpen" aria-controls="reviewForm" aria-expanded="false"><b>WRITE</b>후기 쓰기 →</a><a href="https://kmong.com/gig/853349" target="_blank" rel="noopener noreferrer"><b>크몽</b>크몽 후기 보기 →</a></div></div>
   <form class="rev-form" id="reviewForm" hidden novalidate>
     <div class="rf-grid">
@@ -611,7 +611,7 @@ html.js .rv{transform:translateY(28px)}
     <p class="rf-count" id="rfCount">0 / 1000</p>
     <div class="rf-hp" aria-hidden="true"><label>website<input name="website" tabindex="-1" autocomplete="off"></label></div>
     <label class="rf-agree"><input type="checkbox" name="agree" required><span>적은 이름과 후기가 이 홈페이지에 공개되는 것에 동의합니다.</span></label>
-    <p class="rf-note">연락처나 아이 이름처럼 개인 정보는 적지 말아 주세요. 확인 후 승인된 후기만 공개됩니다.</p>
+    <p class="rf-note">연락처나 아이 이름처럼 개인 정보는 적지 말아 주세요. 링크·연락처·욕설이 든 후기는 확인 뒤 공개됩니다.</p>
     <div class="rf-actions"><button type="submit" class="btn primary" id="reviewSubmit">후기 보내기</button><button type="button" class="rf-cancel" id="reviewCancel">닫기</button></div>
     <p class="rf-msg" id="reviewMsg" role="status" aria-live="polite"></p>
   </form>
@@ -666,7 +666,7 @@ window.lcoLiveCheck=function(f){var d;try{d=f.contentDocument}catch(e){return}
   var b=document.querySelector('.sr-bar [data-go="2"]');if(b)b.click();
 };
 </script>
-<script src="assets/i18n.js?v=8"></script>
+<script src="assets/i18n.js?v=9"></script>
 <script src="assets/reviews-config.js?v=1"></script>
 <script>
 /* reviews: real customer reviews only, kept in assets/reviews.json (see the note at the top of that file) */
@@ -708,12 +708,13 @@ window.lcoLiveCheck=function(f){var d;try{d=f.contentDocument}catch(e){return}
     fromFile=(j&&Array.isArray(j.reviews)?j.reviews:[]).filter(function(r){ return r && r.show!==false && pick(r.text); });
     merge();
   }).catch(function(){});
-  if(ON){
+  function loadSite(){
     api('reviews?select=id,created_at,name,product,rating,body&order=created_at.desc&limit=60').then(function(res){ return res.ok?res.json():[]; }).then(function(rows){
       fromSite=(Array.isArray(rows)?rows:[]).map(function(r){ return {name:r.name, product:T(PROD[r.product]||''), rating:r.rating, text:r.body, source:'홈페이지', date:(r.created_at||'').slice(0,7)}; });
       merge();
     }).catch(function(){});
   }
+  if(ON) loadSite();
   window.addEventListener('lco-lang',function(){ if(data.length) render(); });
 
   /* write form */
@@ -745,7 +746,7 @@ window.lcoLiveCheck=function(f){var d;try{d=f.contentDocument}catch(e){return}
     .then(function(res){
       if(!res.ok) throw new Error(res.status);
       sent=Date.now(); form.reset(); cnt.textContent='0 / 1000';
-      say('고맙습니다! 확인 후 이 공간에 실어 드리겠습니다.','ok');
+      say('고맙습니다! 후기가 등록되었습니다.','ok'); setTimeout(loadSite,600);
     }).catch(function(){ say('보내지 못했습니다. 잠시 후 다시 시도하시거나 thelcoworks@gmail.com 으로 보내 주세요.','err'); })
     .then(function(){ btn.disabled=false; });
   });
