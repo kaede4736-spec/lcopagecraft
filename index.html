@@ -679,7 +679,7 @@ window.lcoLiveCheck=function(f){var d;try{d=f.contentDocument}catch(e){return}
   function el(tag,cls,txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
   function render(){
     [].slice.call(list.querySelectorAll('.review')).forEach(function(n){ n.remove(); });
-    empty.hidden=data.length>0;
+    empty.hidden=data.length>0; empty.style.visibility=waiting>0?'hidden':'';   // say 'no reviews yet' only once every source has answered
     data.forEach(function(r){
       var card=el('article','review'), top=el('div','top');
       var n=Math.max(0,Math.min(5,Math.round(+r.rating||0)));
@@ -702,19 +702,21 @@ window.lcoLiveCheck=function(f){var d;try{d=f.contentDocument}catch(e){return}
   var CFG=window.LCO_REVIEWS||{}, DB=(CFG.url||'').replace(/\/+$/,''), KEY=CFG.anonKey||'', ON=!!(DB&&KEY);
   var PROD={menu:'QR 메뉴판',book:'3D 책자 (제안서·소개서·보고서)',kids:'아이 그림 3D 책',other:'기타'};
   function api(path,opt){ opt=opt||{}; var h={apikey:KEY}; if(/^eyJ/.test(KEY)) h.Authorization='Bearer '+KEY; /* legacy anon JWT; sb_publishable_ keys go in apikey only */ opt.headers=Object.assign(h,opt.headers||{}); return fetch(DB+'/rest/v1/'+path,opt); }
-  var fromFile=[], fromSite=[];
+  var fromFile=[], fromSite=[], waiting=ON?2:1;
+  function settled(){ waiting--; render(); }
+  render();
   function merge(){ data=fromSite.concat(fromFile); render(); }
   fetch('assets/reviews.json',{cache:'no-cache'}).then(function(res){ return res.ok?res.json():{}; }).then(function(j){
     fromFile=(j&&Array.isArray(j.reviews)?j.reviews:[]).filter(function(r){ return r && r.show!==false && pick(r.text); });
     merge();
-  }).catch(function(){});
+  }).catch(function(){}).then(settled);
   function loadSite(){
-    api('reviews?select=id,created_at,name,product,rating,body&order=created_at.desc&limit=60').then(function(res){ return res.ok?res.json():[]; }).then(function(rows){
+    return api('reviews?select=id,created_at,name,product,rating,body&order=created_at.desc&limit=60').then(function(res){ return res.ok?res.json():[]; }).then(function(rows){
       fromSite=(Array.isArray(rows)?rows:[]).map(function(r){ return {name:r.name, product:T(PROD[r.product]||''), rating:r.rating, text:r.body, source:'홈페이지', date:(r.created_at||'').slice(0,7)}; });
       merge();
     }).catch(function(){});
   }
-  if(ON) loadSite();
+  if(ON) loadSite().then(settled);
   window.addEventListener('lco-lang',function(){ if(data.length) render(); });
 
   /* write form */
