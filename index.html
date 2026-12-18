@@ -271,6 +271,22 @@ details[open] summary::after{content:"–"}
 details p{padding:0 40px 24px 0;color:var(--mute);font-size:16px}
 @media(max-width:860px){.faq{grid-template-columns:1fr;gap:28px}}
 
+/* reviews: filled from assets/reviews.json (real reviews only) */
+.reviews{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.review{display:flex;flex-direction:column;gap:16px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px}
+.review .top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;color:var(--mute)}
+.review .stars{color:var(--blue);font-size:15px;letter-spacing:2px}
+.review .prod{padding:4px 10px;border:1px solid var(--line);border-radius:999px;white-space:nowrap}
+.review blockquote{margin:0;font-size:16px;line-height:1.75;color:var(--ink);white-space:pre-line}
+.review .who{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14px;color:var(--mute)}
+.review .who b{color:var(--ink);font-weight:600}
+.review .who a{color:var(--blue);font-weight:600;text-decoration:none;white-space:nowrap}
+.review .who a:hover{text-decoration:underline}
+.rev-empty{grid-column:1/-1;padding:44px 28px;text-align:center;background:#fff;border:1.5px dashed var(--line);border-radius:14px;color:var(--mute)}
+.rev-empty b{display:block;color:var(--ink);font-size:20px;font-weight:600;margin-bottom:6px}
+@media(max-width:960px){.reviews{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.reviews{grid-template-columns:1fr}.review{padding:24px}}
+
 /* contact */
 .contact{background:var(--navy);color:#fff;padding:112px 0}
 .contact .wrap>.in{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:56px;align-items:center}
@@ -316,6 +332,9 @@ main .shot{background:#0f1626;border-color:var(--line);box-shadow:0 30px 60px -3
 main .card{background:#121A2B;border-color:var(--line)}
 main .en-row{background:#121A2B;border-color:var(--line)}
 main .en-row .links a{border-color:rgba(255,255,255,.16)}
+main .review,main .rev-empty{background:#121A2B;border-color:var(--line)}
+main .rev-empty{border-color:rgba(255,255,255,.16)}
+main .review .stars{color:#4DA6FF}
 main .card:hover{border-color:rgba(255,255,255,.28)}
 main .card .th{background:#0A0F1C}
 main .card.cta{background:var(--blue);border-color:var(--blue)}
@@ -380,7 +399,7 @@ html.js .rv{transform:translateY(28px)}
 
 <nav class="nav" id="nav"><div class="wrap">
   <a class="logo" href="#top"><img src="assets/logo.png" alt="LCO Pagecraft" width="150" height="50"></a>
-  <ul><li><a href="#how">구성</a></li><li><a href="#menu">QR 메뉴판</a></li><li><a href="#samples">샘플</a></li><li><a href="demo/">무료 체험</a></li><li><a href="#process">진행 방법</a></li><li><a href="#faq">질문</a></li></ul>
+  <ul><li><a href="#how">구성</a></li><li><a href="#menu">QR 메뉴판</a></li><li><a href="#samples">샘플</a></li><li><a href="demo/">무료 체험</a></li><li><a href="#process">진행 방법</a></li><li><a href="#faq">질문</a></li><li><a href="#reviews">후기</a></li></ul>
   <div class="right"><label class="lang"><span class="sr">Language</span><select id="langSel" aria-label="Language / 언어"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><a class="pill" href="#contact">제작 문의</a></div>
 </div></nav>
 
@@ -525,10 +544,22 @@ html.js .rv{transform:translateY(28px)}
   </div>
 </div></section>
 
+<section class="s band" id="reviews"><div class="wrap">
+  <div class="head rv">
+    <div><div class="idx"><span class="pg">06</span>후기</div><h2>받아 보신 분들이<br>남긴 이야기</h2></div>
+    <p>크몽·Fiverr·이메일로 받은 실제 후기만 옮겨 싣습니다. 남겨 주신 분이 동의한 후기만 올리고, 이름은 일부 가립니다.</p>
+  </div>
+  <div class="reviews" id="reviewList" aria-live="polite">
+    <div class="rev-empty" id="reviewEmpty"><b>첫 후기를 기다리고 있습니다</b><span>작업을 받아 보신 분의 후기가 이곳에 차례로 실립니다.</span></div>
+  </div>
+  <div class="en-row rv"><div><h3>작업을 받아 보셨나요?</h3><p>짧은 한마디도 좋습니다. 보내 주신 후기는 확인한 뒤 이 공간에 실어 드립니다.</p></div>
+    <div class="links"><a href="mailto:thelcoworks@gmail.com?subject=%5BLCO%20Pagecraft%5D%20%ED%9B%84%EA%B8%B0"><b>MAIL</b>이메일로 후기 보내기 →</a><a href="https://kmong.com/gig/853349" target="_blank" rel="noopener noreferrer"><b>크몽</b>크몽 후기 보기 →</a></div></div>
+</div></section>
+
 <section class="contact" id="contact"><div class="wrap">
   <div class="in">
     <div class="rv">
-      <div class="idx"><span class="pg">06</span>제작 문의</div>
+      <div class="idx"><span class="pg">07</span>제작 문의</div>
       <h2>파일만 보내 주시면<br>제작은 제가 맡습니다</h2>
       <p>메뉴판·카탈로그·제안서 등 자료 종류와 대략적인 장수, 사용 목적, 필요한 일정을 알려 주시면 가능한 범위와 일정을 안내해 드립니다.</p>
     </div>
@@ -574,7 +605,43 @@ window.lcoLiveCheck=function(f){var d;try{d=f.contentDocument}catch(e){return}
   var b=document.querySelector('.sr-bar [data-go="2"]');if(b)b.click();
 };
 </script>
-<script src="assets/i18n.js?v=6"></script>
+<script src="assets/i18n.js?v=7"></script>
+<script>
+/* reviews: real customer reviews only, kept in assets/reviews.json (see the note at the top of that file) */
+(function(){
+  var list=document.getElementById('reviewList'), empty=document.getElementById('reviewEmpty'), data=[];
+  if(!list) return;
+  function L(){ return window.LCO_LANG||'ko'; }
+  function T(s){ return (window.LCO_T||function(x){return x})(s); }
+  function pick(v){ if(v==null) return ''; if(typeof v==='string') return v; return v[L()]||v.ko||v.en||''; }
+  function el(tag,cls,txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
+  function render(){
+    [].slice.call(list.querySelectorAll('.review')).forEach(function(n){ n.remove(); });
+    empty.hidden=data.length>0;
+    data.forEach(function(r){
+      var card=el('article','review'), top=el('div','top');
+      var n=Math.max(0,Math.min(5,Math.round(+r.rating||0)));
+      if(n){ var s=el('span','stars','★★★★★'.slice(0,n)+'☆☆☆☆☆'.slice(0,5-n)); s.setAttribute('role','img'); s.setAttribute('aria-label',T('별점')+' '+n+'/5'); top.appendChild(s); }
+      var p=pick(r.product); if(p) top.appendChild(el('span','prod',p));
+      card.appendChild(top);
+      card.appendChild(el('blockquote','',pick(r.text)));
+      var who=el('div','who'), w=el('span');
+      w.appendChild(el('b','',pick(r.name)));
+      var meta=[pick(r.role),T(pick(r.source)),r.date||''].filter(Boolean).join(' · ');
+      if(meta) w.appendChild(document.createTextNode(' · '+meta));
+      who.appendChild(w);
+      if(r.url && /^https:\/\//.test(r.url)){ var a=el('a','',T('원문 보기')+' ↗'); a.href=r.url; a.target='_blank'; a.rel='noopener noreferrer'; who.appendChild(a); }
+      card.appendChild(who);
+      list.appendChild(card);
+    });
+  }
+  fetch('assets/reviews.json',{cache:'no-cache'}).then(function(res){ return res.ok?res.json():{}; }).then(function(j){
+    data=(j&&Array.isArray(j.reviews)?j.reviews:[]).filter(function(r){ return r && r.show!==false && pick(r.text); });
+    render();
+  }).catch(function(){});
+  window.addEventListener('lco-lang',function(){ if(data.length) render(); });
+})();
+</script>
 <script>
 (function(){
   /* nav turns solid after the dark hero */
