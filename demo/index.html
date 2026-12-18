@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>LCO Pagecraft · 내 PDF 무료 3D 책자 만들기</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700&display=swap" />
-    <script type="module" crossorigin src="./assets/index-Ccl5bF6F.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CkZJT863.css">
+    <script type="module" crossorigin src="./assets/index-AGbyoHkN.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CM65VVPX.css">
   </head>
   <body>
     <!-- 1. 초기 업로드 화면 (먼저 보이는 화면) -->
@@ -57,12 +57,29 @@
           <span id="dropSub">여러 장의 이미지를 올리면 파일명 순서대로 한 권으로 묶어줍니다</span>
           <div class="up-actions">
             <button type="button" id="pickFileBtn" class="up-btn-main">내 PDF · 이미지 선택하기</button>
-            <button type="button" id="sampleBtn" class="up-btn-sub">샘플 파일로 먼저 테스트</button>
           </div>
 
           <div id="uploadProgress" class="up-progress" hidden>
             <span id="uploadProgressText">페이지를 변환하고 있습니다...</span>
             <div class="up-progress-track"><div id="uploadProgressFill"></div></div>
+          </div>
+        </div>
+
+        <div class="up-samples" role="group" aria-labelledby="samplePick">
+          <p id="samplePick" class="up-samples-label">파일이 없다면, 샘플로 먼저 넘겨 보세요</p>
+          <div class="up-sample-row">
+            <button type="button" class="up-sample" data-sample="kids">
+              <span class="up-sample-th"><img alt="" /></span>
+              <span class="up-sample-name" id="sampleKids">아이 그림 작품집</span>
+            </button>
+            <button type="button" class="up-sample" data-sample="menu">
+              <span class="up-sample-th"><img alt="" /></span>
+              <span class="up-sample-name" id="sampleMenu">QR 메뉴판</span>
+            </button>
+            <button type="button" class="up-sample" data-sample="report">
+              <span class="up-sample-th"><img alt="" /></span>
+              <span class="up-sample-name" id="sampleReport">사업 보고서</span>
+            </button>
           </div>
         </div>
 
